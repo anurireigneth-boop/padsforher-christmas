@@ -213,7 +213,7 @@ body.onSplash .foot{display:none}
 <div class="row"><span class="label">Naira account · First Bank Nigeria Plc.</span></div>
 <div class="row"><span class="acct" id="ngn">2046240118</span><button class="copy" data-copy="2046240118">Copy</button></div>
 <div class="row"><span class="label">Account name</span><b>Pads For Her Initiative</b></div>
-<div class="row"><span class="label">Reference</span><span style="display:flex;gap:8px;align-items:center"><b id="ref">XMAS</b><button class="copy" id="copyRef">Copy</button></span></div>
+<div class="row"><span class="label">Reference</span><span style="display:flex;gap:8px;align-items:center"><b id="ref">MERRY XMAS</b><button class="copy" id="copyRef">Copy</button></span></div>
 </div>
 
 <details class="card">
@@ -312,7 +312,7 @@ body.onSplash .foot{display:none}
 
   function goPay() {
     const g = gift();
-    const ref = 'XMAS-' + girls + 'G' + months + 'M';
+    const ref = 'MERRY XMAS';
     document.getElementById('giftLine').textContent = `Your gift: ${g.mText} of pads for ${g.gText} (${g.packs} ${g.packs === 1 ? 'pack' : 'packs'}).`;
     document.getElementById('total2').textContent = naira(g.total);
     document.getElementById('ref').textContent = ref;
