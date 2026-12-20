@@ -89,12 +89,22 @@ h2{margin:0;font-size:17px}
 .tag{background:#1F7A4D}
 .plan.on{box-shadow:0 4px 0 #F5C2DB, inset 0 0 0 1px #D83C8D}
 .bow{position:absolute;top:-14px;left:14px;font-size:20px}
+.hero.splash{min-height:100vh;display:flex;flex-direction:column}
+@media (min-width:600px){.hero.splash{min-height:780px}}
+.bigdonate{height:68px;font-size:22px;background:#fff;color:#C42A7A;box-shadow:0 6px 0 #F5C2DB;margin-top:18px;animation:pulseBtn 2.2s ease-in-out infinite}
+.bigdonate:active{box-shadow:0 2px 0 #F5C2DB}
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.herosmall{text-align:center;margin:12px auto 0!important;font-size:14px!important;color:#FFE0EF}
+.heropowered{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#FFE0EF;margin:26px 0 8px}
+.heropowered img{height:42px;width:auto}
+body.onSplash .foot{display:none}
+@media (prefers-reduced-motion:reduce){.bigdonate{animation:none}}
 </style>
 </head>
-<body>
+<body class="onSplash">
 <main class="wrap">
 
-<header class="hero xmas" id="hero">
+<header class="hero xmas splash" id="hero">
 <svg class="garland" viewBox="0 0 460 60" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 6 Q57 40 115 6 T230 6 T345 6 T460 6" stroke="#1F7A4D" stroke-width="6" fill="none"/>
 <circle cx="57" cy="26" r="7" fill="#FFD86B"/><circle cx="172" cy="26" r="7" fill="#fff"/><circle cx="287" cy="26" r="7" fill="#FFD86B"/><circle cx="402" cy="26" r="7" fill="#fff"/>
@@ -110,7 +120,7 @@ h2{margin:0;font-size:17px}
 <div class="merry">✦ Merry Christmas ✦</div>
 <h1 style="margin-top:8px">Schools are on holiday.<br>Periods aren't.</h1>
 <p>Over Christmas, girls lose the pads they get at school. This season, give the gift of dignity: pads for the holiday, or for the whole year.</p>
-<svg class="gift" viewBox="0 0 300 190" role="img" aria-label="A Christmas gift box of pads beside a small tree">
+<svg class="gift" style="max-width:240px" viewBox="0 0 300 190" role="img" aria-label="A Christmas gift box of pads beside a small tree">
 <ellipse cx="150" cy="182" rx="130" ry="8" fill="#5A2580" opacity=".35"/>
 <path d="M232 176 L262 176 L247 150 Z M226 156 L268 156 L247 118 Z M230 132 L264 132 L247 96 Z" fill="#1F7A4D"/>
 <rect x="243" y="176" width="8" height="8" fill="#7A4A2A"/>
@@ -124,30 +134,24 @@ h2{margin:0;font-size:17px}
 <g transform="translate(178 138) rotate(14)"><path d="M-10,-24 A10 10 0 0 1 10,-24 L10,-9 C10,-7 16,-7 17,-5 L17,5 C16,7 10,7 10,9 L10,24 A10 10 0 0 1 -10,24 L-10,9 C-10,7 -16,7 -17,5 L-17,-5 C-16,-7 -10,-7 -10,-9 Z" fill="none" stroke="#D83C8D" stroke-width="4"/></g>
 <path d="M44 150 C44 150 34 164 34 170 A10 10 0 0 0 54 170 C54 164 44 150 44 150 Z" fill="#E3242B" stroke="#fff" stroke-width="2.5"/>
 </svg>
+<button class="btn bigdonate" id="start">🎁 Donate</button>
+<p class="herosmall">Give a girl pads for 1, 3, 6 or 12 months. It takes 2 minutes.</p>
+<div class="heropowered">Powered by<img src="/pfh-logo-allwhite.png" alt="Pads for Her Initiative"></div>
 </div>
 </div>
 </header>
 
-<!-- PAGE 1: welcome -->
-<section id="step0" class="body rise">
-<div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<section id="step0" hidden></section>
+
+<!-- STEP 1: choose -->
+<section id="step1" class="body rise" hidden>
+<div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
 <div class="why">
 <div><b>₦1,200</b><small>pads for one girl for a month</small></div>
 <div><b>23%</b><small>of girls in Nigeria have missed school in their period</small></div>
 <div><b>₦14,400</b><small>pads for one girl for a whole year</small></div>
 </div>
-<div class="list">
-<div class="li"><span class="ic" style="background:#FBE0EC">🎁</span><span><b>Your gift:</b> choose pads for 1, 3, 6 or 12 months, for one girl or many.</span></div>
-<div class="li"><span class="ic" style="background:#E3F2EA">✅</span><span><b>Real girls:</b> every girl is verified by her school nurse, teacher or a PadsForHer volunteer.</span></div>
-<div class="li"><span class="ic" style="background:#FFF0D9">⭐</span><span><b>See the impact:</b> we'll share photos and numbers from the Christmas drive.</span></div>
-</div>
-<button class="btn" id="start" style="height:62px;font-size:18px">🎄 Donate this Christmas</button>
-<p class="muted" style="text-align:center">Pay by bank transfer in naira or US dollars. It takes 2 minutes.</p>
-</section>
 
-<!-- STEP 1: choose -->
-<section id="step1" class="body rise" hidden>
-<div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
 <div class="col" style="display:flex;flex-direction:column;gap:10px">
 <h2>1. Choose your gift</h2>
 <div class="plans" id="plans"></div>
@@ -174,7 +178,7 @@ h2{margin:0;font-size:17px}
 
 <!-- STEP 2: pay -->
 <section id="step2" class="body rise" hidden>
-<div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i></div>
 <button class="back" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Change my gift</button>
 <div>
 <h2 style="font-size:22px">Thank you, and Merry Christmas! 🎄</h2>
@@ -284,7 +288,9 @@ h2{margin:0;font-size:17px}
   function show(id) {
     secs.forEach((x) => document.getElementById(x).hidden = x !== id);
     document.getElementById('heroBig').hidden = id !== 'step0';
+    document.getElementById('hero').classList.toggle('splash', id === 'step0');
     document.getElementById('hero').style.paddingBottom = id === 'step0' ? '0' : '22px';
+    document.body.classList.toggle('onSplash', id === 'step0');
     window.scrollTo(0, 0);
   }
   document.getElementById('start').onclick = () => show('step1');
@@ -300,6 +306,30 @@ h2{margin:0;font-size:17px}
     c.lineWidth = 4; c.strokeStyle = color; c.stroke(); c.restore();
   }
   function star(c, x, y, r, color) { c.save(); c.translate(x, y); c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * .45 : r; c.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } c.closePath(); c.fillStyle = color; c.fill(); c.restore(); }
+  function padPath(c) {
+    c.beginPath(); c.moveTo(-10, -24); c.arc(0, -24, 10, Math.PI, 0); c.lineTo(10, -9); c.bezierCurveTo(10, -7, 16, -7, 17, -5); c.lineTo(17, 5); c.bezierCurveTo(16, 7, 10, 7, 10, 9);
+    c.lineTo(10, 24); c.arc(0, 24, 10, 0, Math.PI); c.lineTo(-10, 9); c.bezierCurveTo(-10, 7, -16, 7, -17, 5); c.lineTo(-17, -5); c.bezierCurveTo(-16, -7, -10, -7, -10, -9); c.closePath();
+  }
+  function cutePad(c, x, y, s, rot) {
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+    padPath(c); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.6; c.strokeStyle = '#D83C8D'; c.stroke();
+    // face
+    c.fillStyle = '#1E1650'; c.beginPath(); c.arc(-4.5, -3, 1.8, 0, 7); c.arc(4.5, -3, 1.8, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(-4, -3.6, .6, 0, 7); c.arc(5, -3.6, .6, 0, 7); c.fill();
+    c.strokeStyle = '#1E1650'; c.lineWidth = 1.2; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0.5, 2.6, 0.2, Math.PI - 0.2); c.stroke();
+    c.fillStyle = 'rgba(240,106,174,.55)'; c.beginPath(); c.ellipse(-8, 2, 2.4, 1.5, 0, 0, 7); c.ellipse(8, 2, 2.4, 1.5, 0, 0, 7); c.fill();
+    // Santa hat
+    c.save(); c.translate(0, -30); c.rotate(-0.18);
+    c.beginPath(); c.moveTo(-11, 0); c.bezierCurveTo(-8, -14, 2, -22, 15, -19); c.bezierCurveTo(10, -14, 9, -7, 11, 0); c.closePath(); c.fillStyle = '#E3242B'; c.fill();
+    c.beginPath(); c.arc(15.5, -19, 3.6, 0, 7); c.fillStyle = '#fff'; c.fill();
+    rr(c, -13, -2, 26, 7, 3.5); c.fillStyle = '#fff'; c.fill();
+    c.restore(); c.restore();
+  }
+  function heart(c, x, y, r, col) {
+    c.save(); c.translate(x, y); c.beginPath(); c.moveTo(0, r * .35);
+    c.bezierCurveTo(-r * 1.1, -r * .45, -r * .55, -r * 1.25, 0, -r * .55); c.bezierCurveTo(r * .55, -r * 1.25, r * 1.1, -r * .45, 0, r * .35);
+    c.fillStyle = col; c.fill(); c.restore();
+  }
   async function drawSticker() {
     const g = gift(), cv = document.getElementById('sticker'), c = cv.getContext('2d');
     try { await document.fonts.ready; } catch (_) {}
@@ -317,24 +347,27 @@ h2{margin:0;font-size:17px}
     [[90, 180, 7], [980, 220, 6], [60, 520, 5], [1010, 600, 7], [150, 900, 6], [940, 930, 5], [500, 140, 4]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); });
     star(c, 960, 140, 30, '#FFD86B'); star(c, 70, 430, 18, 'rgba(255,255,255,.6)');
     // card
-    c.save(); c.shadowColor = 'rgba(40,10,60,.35)'; c.shadowBlur = 40; c.shadowOffsetY = 16; rr(c, 110, 210, 860, 640, 56); c.fillStyle = '#fff'; c.fill(); c.restore();
-    // bow on card
-    c.fillStyle = '#1F7A4D'; c.fillRect(110, 280, 860, 26);
-    [[492, 246, -0.45], [588, 246, 0.45]].forEach(([x, y, r]) => { c.beginPath(); c.ellipse(x, y, 54, 30, r, 0, 7); c.fillStyle = '#2E9A63'; c.fill(); c.lineWidth = 10; c.strokeStyle = '#1F7A4D'; c.stroke(); });
-    c.beginPath(); c.moveTo(530, 300); c.lineTo(500, 360); c.lineTo(518, 352); c.lineTo(526, 372); c.lineTo(544, 306); c.fillStyle = '#1F7A4D'; c.fill();
-    c.beginPath(); c.moveTo(550, 300); c.lineTo(580, 360); c.lineTo(562, 352); c.lineTo(554, 372); c.lineTo(536, 306); c.fill();
-    c.beginPath(); c.arc(540, 268, 24, 0, 7); c.fillStyle = '#16603B'; c.fill();
-    // text
-    c.textAlign = 'center'; c.fillStyle = '#C42A7A'; c.font = '700 34px Inter, sans-serif'; c.fillText('✦  MERRY CHRISTMAS  ✦', 540, 402);
-    c.fillStyle = '#1E1650'; c.font = '700 84px Lora, Georgia, serif'; c.fillText('I gave pads', 540, 486); c.fillText('this Christmas', 540, 580);
-    padShape(c, 300, 690, 2.1, -0.35, '#D83C8D'); padShape(c, 780, 690, 2.1, 0.3, '#D83C8D');
-    c.fillStyle = '#48446E'; c.font = '600 38px Inter, sans-serif';
-    c.fillText('so girls can have their', 540, 680);
-    c.fillText('periods with dignity', 540, 732);
-    c.fillStyle = '#1F7A4D'; c.font = '800 30px Inter, sans-serif'; c.fillText('Big sis & big bro have her back 💗', 540, 806);
+    c.save(); c.shadowColor = 'rgba(40,10,60,.35)'; c.shadowBlur = 40; c.shadowOffsetY = 16; rr(c, 100, 190, 880, 690, 60); c.fillStyle = '#FFFBFD'; c.fill(); c.restore();
+    // confetti dots on card
+    [[170, 420, '#F7B6D5'], [910, 380, '#FFD86B'], [180, 760, '#A8E0C2'], [900, 760, '#F7B6D5'], [240, 330, '#FFD86B'], [850, 300, '#A8E0C2']].forEach(([x, y, col]) => { c.beginPath(); c.arc(x, y, 9, 0, 7); c.fillStyle = col; c.fill(); });
+    // ribbon + bow
+    c.fillStyle = '#1F7A4D'; c.fillRect(100, 262, 880, 24);
+    [[492, 230, -0.45], [588, 230, 0.45]].forEach(([x, y, r]) => { c.beginPath(); c.ellipse(x, y, 54, 30, r, 0, 7); c.fillStyle = '#2E9A63'; c.fill(); c.lineWidth = 10; c.strokeStyle = '#1F7A4D'; c.stroke(); });
+    c.beginPath(); c.moveTo(530, 282); c.lineTo(500, 340); c.lineTo(518, 332); c.lineTo(526, 352); c.lineTo(544, 288); c.fillStyle = '#1F7A4D'; c.fill();
+    c.beginPath(); c.moveTo(550, 282); c.lineTo(580, 340); c.lineTo(562, 332); c.lineTo(554, 352); c.lineTo(536, 288); c.fill();
+    c.beginPath(); c.arc(540, 252, 24, 0, 7); c.fillStyle = '#16603B'; c.fill();
+    // title
+    c.textAlign = 'center'; c.fillStyle = '#C42A7A'; c.font = '700 30px Inter, sans-serif'; c.fillText('✦  MERRY CHRISTMAS  ✦', 540, 392);
+    c.fillStyle = '#1E1650'; c.font = '700 80px Lora, Georgia, serif'; c.fillText('I gave pads', 540, 482); c.fillText('this Christmas', 540, 568);
+    // two cute pad friends in Santa hats: big sis and little sis
+    cutePad(c, 478, 722, 2.2, -0.08);
+    cutePad(c, 604, 740, 1.7, 0.12);
+    heart(c, 390, 660, 20, '#F06AAE'); heart(c, 690, 650, 16, '#F06AAE'); heart(c, 700, 720, 11, '#F7B6D5');
+    c.fillStyle = '#48446E'; c.font = '600 32px Inter, sans-serif';
+    c.fillText('so girls can have their periods with dignity', 540, 846);
     // footer
-    if (logo) { const h = 74, w = logo.width * h / logo.height; c.drawImage(logo, 540 - w / 2, 890, w, h); }
-    c.fillStyle = '#FFE0EF'; c.font = '700 30px Inter, sans-serif'; c.fillText('Join me: ' + location.host, 540, 1010);
+    if (logo) { const h = 66, w = logo.width * h / logo.height; c.drawImage(logo, 540 - w / 2, 904, w, h); }
+    c.fillStyle = '#FFE0EF'; c.font = '700 30px Inter, sans-serif'; c.fillText('Join me: ' + location.host, 540, 1016);
     if (pfh) { const h = 56, w = pfh.width * h / pfh.height; c.globalAlpha = .9; c.drawImage(pfh, 1080 - w - 40, 1080 - h - 20, w, h); c.globalAlpha = 1; }
   }
   document.getElementById('dl').onclick = () => {
