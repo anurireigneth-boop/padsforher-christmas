@@ -358,7 +358,7 @@ body.onSplash .foot{display:none}
     c.beginPath(); c.arc(540, 252, 24, 0, 7); c.fillStyle = '#16603B'; c.fill();
     // title
     c.textAlign = 'center'; c.fillStyle = '#C42A7A'; c.font = '700 30px Inter, sans-serif'; c.fillText('✦  MERRY CHRISTMAS  ✦', 540, 392);
-    c.fillStyle = '#1E1650'; c.font = '700 80px Lora, Georgia, serif'; c.fillText('I gave pads', 540, 482); c.fillText('this Christmas', 540, 568);
+    c.fillStyle = '#1E1650'; c.font = '700 80px Lora, Georgia, serif'; c.fillText('I gifted pads', 540, 482); c.fillText('this Christmas', 540, 568);
     // two cute pad friends in Santa hats: big sis and little sis
     cutePad(c, 478, 722, 2.2, -0.08);
     cutePad(c, 604, 740, 1.7, 0.12);
@@ -375,7 +375,7 @@ body.onSplash .foot{display:none}
     a.href = document.getElementById('sticker').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
   };
   document.getElementById('shareSticker').onclick = () => {
-    const text = 'I gave pads this Christmas! Schools are on holiday, but periods aren\u2019t. Join me: ' + location.origin;
+    const text = 'I gifted pads this Christmas! Schools are on holiday, but periods aren\u2019t. Join me: ' + location.origin;
     document.getElementById('sticker').toBlob(async (blob) => {
       const file = new File([blob], 'PadsForHer-Christmas-sticker.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); return; } catch (_) { return; } }
