@@ -99,6 +99,13 @@ h2{margin:0;font-size:17px}
 .heropowered img{height:42px;width:auto}
 body.onSplash .foot{display:none}
 @media (prefers-reduced-motion:reduce){.bigdonate{animation:none}}
+.hero.splash > div{flex:1;display:flex;flex-direction:column}
+.hero.splash #heroBig{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}
+.hero.splash #heroBig[hidden]{display:none!important}
+.hero.splash .heropowered{margin-top:auto;padding-top:24px}
+.hero.splash h1{font-size:40px}
+.hero .logo{align-self:flex-start;width:auto}
+.hero.splash .merry{margin-top:auto}
 </style>
 </head>
 <body class="onSplash">
@@ -120,20 +127,6 @@ body.onSplash .foot{display:none}
 <div class="merry">✦ Merry Christmas ✦</div>
 <h1 style="margin-top:8px">Schools are on holiday.<br>Periods aren't.</h1>
 <p>This season, give the gift of dignity: pads for the holiday, or for the whole year.</p>
-<svg class="gift" style="max-width:240px" viewBox="0 0 300 190" role="img" aria-label="A Christmas gift box of pads beside a small tree">
-<ellipse cx="150" cy="182" rx="130" ry="8" fill="#5A2580" opacity=".35"/>
-<path d="M232 176 L262 176 L247 150 Z M226 156 L268 156 L247 118 Z M230 132 L264 132 L247 96 Z" fill="#1F7A4D"/>
-<rect x="243" y="176" width="8" height="8" fill="#7A4A2A"/>
-<path d="M247 86 l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7-5.4-4.6 7-.6z" fill="#FFD86B"/>
-<circle cx="240" cy="140" r="3" fill="#E3242B"/><circle cx="254" cy="160" r="3" fill="#FFD86B"/><circle cx="249" cy="120" r="3" fill="#fff"/>
-<rect x="70" y="92" width="140" height="86" rx="10" fill="#fff"/>
-<rect x="62" y="74" width="156" height="26" rx="8" fill="#FBE0EC"/>
-<rect x="132" y="74" width="16" height="104" fill="#1F7A4D"/>
-<path d="M140 74 C112 40 88 58 112 74 Z M140 74 C168 40 192 58 168 74 Z" fill="#1F7A4D"/>
-<g transform="translate(104 138) rotate(-18)"><path d="M-10,-24 A10 10 0 0 1 10,-24 L10,-9 C10,-7 16,-7 17,-5 L17,5 C16,7 10,7 10,9 L10,24 A10 10 0 0 1 -10,24 L-10,9 C-10,7 -16,7 -17,5 L-17,-5 C-16,-7 -10,-7 -10,-9 Z" fill="none" stroke="#D83C8D" stroke-width="4"/></g>
-<g transform="translate(178 138) rotate(14)"><path d="M-10,-24 A10 10 0 0 1 10,-24 L10,-9 C10,-7 16,-7 17,-5 L17,5 C16,7 10,7 10,9 L10,24 A10 10 0 0 1 -10,24 L-10,9 C-10,7 -16,7 -17,5 L-17,-5 C-16,-7 -10,-7 -10,-9 Z" fill="none" stroke="#D83C8D" stroke-width="4"/></g>
-<path d="M44 150 C44 150 34 164 34 170 A10 10 0 0 0 54 170 C54 164 44 150 44 150 Z" fill="#E3242B" stroke="#fff" stroke-width="2.5"/>
-</svg>
 <button class="btn bigdonate" id="start">🎁 Donate</button>
 <p class="herosmall">Gift a girl pads for 1, 3, 6 or 12 months. It takes 2 minutes.</p>
 <div class="heropowered">Powered by<img src="/pfh-logo-allwhite.png" alt="Pads for Her Initiative"></div>
