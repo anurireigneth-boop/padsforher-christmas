@@ -120,6 +120,10 @@ body.onSplash .foot{display:none}
 .goalBar{height:14px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}
 .goalBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD86B,#fff);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 .goalNote{font-size:13px;margin-top:8px;opacity:.95}
+.nameBox{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;color:#1E1650}
+.nameBox span{font-weight:500;color:#6B5E8A;font-size:13px}
+.nameBox input{font:inherit;font-weight:500;padding:14px 16px;border-radius:14px;border:1.5px solid #F5C2DB;background:#fff;color:#1E1650;min-height:48px}
+.nameBox input:focus{outline:2px solid #D83C8D;outline-offset:1px}
 </style>
 </head>
 <body class="onSplash">
@@ -249,6 +253,8 @@ body.onSplash .foot{display:none}
 <p class="muted">A month of pads is about US$1. Your bank may charge a transfer fee.</p>
 </details>
 
+<label class="nameBox" for="dname">Your name <span>(optional, so we can thank you)</span>
+<input id="dname" maxlength="60" autocomplete="name" placeholder="e.g. Ada"></label>
 <button class="btn green" id="donated">🎁 I've donated</button>
 <a class="btn ghost" id="share" target="_blank" rel="noopener">Share this drive with friends</a>
 <a class="btn ghost" href="https://padsforher.org/" target="_blank" rel="noopener">See our work at padsforher.org</a>
@@ -329,7 +335,7 @@ body.onSplash .foot{display:none}
     document.getElementById('ref').textContent = ref;
     document.getElementById('copyAmt').onclick = () => copy(String(g.total), 'Amount copied');
     document.getElementById('copyRef').onclick = () => copy(ref, 'Reference copied');
-    const share = 'Schools are on holiday, but periods aren\u2019t. \u20a61,200 gifts a girl pads for a month this Christmas. Join me: ' + location.origin;
+    const share = 'Schools are on holiday, but periods aren\u2019t. \u20a61,200 gifts a girl pads for a month this Christmas. Join me: https://padsforher.org/christmas';
     document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(share);
   }
   const secs = ['step0', 'step1', 'step2', 'step3'];
@@ -342,7 +348,7 @@ body.onSplash .foot{display:none}
     window.scrollTo(0, 0);
   }
   document.getElementById('start').onclick = () => show('step1');
-  document.getElementById('donated').onclick = () => { show('step3'); drawSticker(); };
+  document.getElementById('donated').onclick = () => { if (window.pfhRecordGift) window.pfhRecordGift(months, girls, (document.getElementById('dname').value || '').trim()); show('step3'); drawSticker(); };
 
   // ---- Sticker, drawn in the browser (nothing is uploaded)
   const loadImg = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
@@ -423,7 +429,7 @@ body.onSplash .foot{display:none}
     a.href = document.getElementById('sticker').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
   };
   document.getElementById('shareSticker').onclick = () => {
-    const text = 'I gifted pads this Christmas! Schools are on holiday, but periods aren\u2019t. Join me: ' + location.origin;
+    const text = 'I gifted pads this Christmas! Schools are on holiday, but periods aren\u2019t. Join me: https://padsforher.org/christmas';
     document.getElementById('sticker').toBlob(async (blob) => {
       const file = new File([blob], 'PadsForHer-Christmas-sticker.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); return; } catch (_) { return; } }
@@ -517,21 +523,39 @@ body.onSplash .foot{display:none}
 })();
 </script>
 <script>
-/* ===== CHRISTMAS GOAL: update these two numbers every day or two ===== */
+/* ===== CHRISTMAS GOAL ===================================================
+   COUNTER_URL: the web app link from the Google Sheet (Deploy > Web app).
+   While it is empty, the bar uses GIRLS_COVERED below instead.        */
+const COUNTER_URL = '';
 const GOAL_GIRLS = 500;      // target number of girls
-const GIRLS_COVERED = 0;     // girls covered so far
+const GIRLS_COVERED = 0;     // used only when COUNTER_URL is empty
 /* ===================================================================== */
 (function(){
-  const c=Math.max(0,GIRLS_COVERED), g=Math.max(1,GOAL_GIRLS), pct=Math.min(100,Math.round(c/g*100));
+  const g=Math.max(1,GOAL_GIRLS);
   document.getElementById('goalTarget').textContent=g.toLocaleString();
-  const bar=document.getElementById('goalBar'); bar.setAttribute('aria-valuemax',g); bar.setAttribute('aria-valuenow',c);
+  const bar=document.getElementById('goalBar'); bar.setAttribute('aria-valuemax',g);
   const el=document.getElementById('goalCovered'), fill=document.getElementById('goalFill');
-  const note=c===0?'Be one of the first to gift a girl pads this Christmas 🎄'
-    :c>=g?'We reached our goal! Thank you. Every extra gift still helps 💗'
-    :pct+'% there. '+(g-c).toLocaleString()+' more girls to go!';
-  document.getElementById('goalNote').textContent=note;
-  setTimeout(()=>{fill.style.width=(c===0?0:Math.max(3,pct))+'%';},300);
-  const t0=performance.now(); (function count(now){const k=Math.min(1,(now-t0)/1600); el.textContent=Math.round(c*(1-Math.pow(1-k,3))).toLocaleString(); if(k<1)requestAnimationFrame(count);})(t0);
+  let shown=0;
+  function showGoal(c){
+    c=Math.max(0,Math.round(c)||0); const pct=Math.min(100,Math.round(c/g*100));
+    bar.setAttribute('aria-valuenow',c);
+    document.getElementById('goalNote').textContent=c===0?'Be one of the first to gift a girl pads this Christmas 🎄'
+      :c>=g?'We reached our goal! Thank you. Every extra gift still helps 💗'
+      :pct+'% there. '+(g-c).toLocaleString()+' more girls to go!';
+    setTimeout(()=>{fill.style.width=(c===0?0:Math.max(3,pct))+'%';},300);
+    const from=shown, t0=performance.now(); shown=c;
+    (function count(now){const k=Math.min(1,(now-t0)/1600); el.textContent=Math.round(from+(c-from)*(1-Math.pow(1-k,3))).toLocaleString(); if(k<1)requestAnimationFrame(count);})(t0);
+  }
+  if(!COUNTER_URL){ showGoal(GIRLS_COVERED); window.pfhRecordGift=null; return; }
+  showGoal(0);
+  fetch(COUNTER_URL+'?t='+Date.now()).then(r=>r.json()).then(d=>showGoal(d.covered)).catch(()=>{});
+  let sent=false;
+  window.pfhRecordGift=function(months,girls,name){
+    if(sent) return; sent=true;
+    showGoal(shown+girls);
+    fetch(COUNTER_URL,{method:'POST',body:JSON.stringify({months:months,girls:girls,name:name})})
+      .then(r=>r.json()).then(d=>{ if(d&&typeof d.covered==='number') showGoal(d.covered); }).catch(()=>{});
+  };
 })();
 </script>
 </body>
